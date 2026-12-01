@@ -4,17 +4,16 @@ name: Dependabot auto-merge
 # itself (squash) once the required checks on main go green, majors included. The logic lives in
 # lurking-walrus/gh-automation; this file only wires it up.
 #
-# The merge is enabled with AUTOMERGE_TOKEN, never GITHUB_TOKEN: a merge caused
-# by GITHUB_TOKEN lands on main without starting any push-triggered workflow
+# The merge is made with the org automation App's installation token, never
+# GITHUB_TOKEN: a merge caused by GITHUB_TOKEN lands on main without starting
+# any push-triggered workflow
 # (CI on main, Pages, the image publish). require-token makes the job fail
-# closed if the secret is missing rather than silently regress to that.
+# closed if the App token is unavailable rather than silently regress to that.
 #
-# AUTOMERGE_TOKEN is a *Dependabot* secret (Settings > Secrets and variables >
-# Dependabot) -- this workflow runs as dependabot[bot], which cannot read
-# Actions secrets. Create a fine-grained PAT with Contents, Pull requests and
-# Workflows read/write on this repo, then:
-#   gh secret set AUTOMERGE_TOKEN --app dependabot -R kornsour/run-ledger
-# See the gh-automation README for the full setup.
+# AUTOMATION_APP_PRIVATE_KEY is an org Dependabot secret (this workflow runs as
+# dependabot[bot], which cannot read Actions secrets); the client id comes from
+# the org variable AUTOMATION_APP_CLIENT_ID. Nothing to set per repository.
+# See Lurking-Walrus/.github-private docs/GITHUB-AUTOMATION-APP.md.
 
 on:
   pull_request:
@@ -36,5 +35,4 @@ jobs:
     with:
       require-token: true
     secrets:
-      AUTOMERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
       AUTOMATION_APP_PRIVATE_KEY: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
