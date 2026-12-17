@@ -13,7 +13,7 @@ name: Dependabot auto-merge
 # AUTOMATION_APP_PRIVATE_KEY is an org Dependabot secret (this workflow runs as
 # dependabot[bot], which cannot read Actions secrets); the client id comes from
 # the org variable AUTOMATION_APP_CLIENT_ID. Nothing to set per repository.
-# See Lurking-Walrus/.github-private docs/GITHUB-AUTOMATION-APP.md.
+# See Lurking-Walrus/gh-automation-private docs/GITHUB-AUTOMATION-APP.md.
 
 on:
   pull_request:
