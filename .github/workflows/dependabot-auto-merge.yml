@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   automerge:
-    uses: lurking-walrus/gh-automation/.github/workflows/dependabot-auto-merge.yml@1af7c4901886876d844343fea5b313615a92068c # main 2026-11-30 (event-driven wait, gh-automation#35)
+    uses: lurking-walrus/gh-automation/.github/workflows/dependabot-auto-merge.yml@082e22503ed48608156e9ad3c62d8da397af7823 # main 2026-11-30 (event-driven wait, gh-automation#35)
     with:
       require-token: true
     secrets:

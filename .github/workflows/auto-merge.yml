@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   auto-merge:
-    uses: lurking-walrus/gh-automation/.github/workflows/auto-merge.yml@1af7c4901886876d844343fea5b313615a92068c # main 2026-11-29 (automation App)
+    uses: lurking-walrus/gh-automation/.github/workflows/auto-merge.yml@082e22503ed48608156e9ad3c62d8da397af7823 # main 2026-11-29 (automation App)
     with:
       # This repo's push workflows deploy or publish. Without the automation App
       # token a merge would land with GITHUB_TOKEN and silently skip them, so fail
