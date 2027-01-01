@@ -60,6 +60,12 @@ jobs:
         run: python3 -m unittest discover -s examples/churn -v
       - name: Test the dashboard data layer
         run: python3 -m unittest discover -s dashboard/tests -v
+      # Keep this last: it checks the repository out again, with full history.
+      - name: Gitleaks (full history)
+        if: ${{ !cancelled() }}
+        uses: lurking-walrus/gh-automation/actions/secret-scan@cd95c3da321e2d7b0832a4c3b75cf99e5c585898 # main 2026-12-29
+        with:
+          all-branches: "false"
 
   notebook:
     # The notebook is documentation that makes a claim -- same fingerprint,
